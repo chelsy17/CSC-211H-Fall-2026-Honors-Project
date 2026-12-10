@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="opencv_project/opencv_project.vcxproj" />
+  <Project Path="opencv_project/opencv_project.vcxproj" Id="91fe0c73-f3b5-4226-8eb3-5d9f4d453ff0" />
 </Solution>
