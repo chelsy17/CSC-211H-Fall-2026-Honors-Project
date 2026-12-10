@@ -70,6 +70,10 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <IncludePath>C:\opencv\build\include;$(IncludePath)</IncludePath>
+    <LibraryPath>C:\opencv\build\x64\vc15\lib;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
@@ -115,6 +119,8 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>C:\opencv\build\x64\vc15\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opencv_world450d.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -139,7 +145,30 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="ASLTranslator.cpp" />
+    <ClCompile Include="GestureRecognizer.cpp" />
+    <ClCompile Include="HandDetector.cpp" />
+    <ClCompile Include="ImageProcessor.cpp" />
     <ClCompile Include="opencv_project.cpp" />
+    <ClCompile Include="SpeechGenerator.cpp" />
+    <ClCompile Include="VideoProcessor.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ASLTranslator.h" />
+    <ClInclude Include="Detector.h" />
+    <ClInclude Include="Gesture.h" />
+    <ClInclude Include="GestureRecognizer.h" />
+    <ClInclude Include="Hand.h" />
+    <ClInclude Include="HandDetector.h" />
+    <ClInclude Include="Handedness.h" />
+    <ClInclude Include="HandLandmarks.h" />
+    <ClInclude Include="ImageProcessor.h" />
+    <ClInclude Include="Landmark.h" />
+    <ClInclude Include="SpeechGenerator.h" />
+    <ClInclude Include="VideoProcessor.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="Gestures.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
