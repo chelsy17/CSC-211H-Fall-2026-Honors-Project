@@ -145,26 +145,19 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="ASLTranslator.cpp" />
+    <ClCompile Include="Gesture.cpp" />
     <ClCompile Include="GestureRecognizer.cpp" />
     <ClCompile Include="HandDetector.cpp" />
     <ClCompile Include="ImageProcessor.cpp" />
     <ClCompile Include="opencv_project.cpp" />
-    <ClCompile Include="SpeechGenerator.cpp" />
     <ClCompile Include="VideoProcessor.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="ASLTranslator.h" />
-    <ClInclude Include="Detector.h" />
     <ClInclude Include="Gesture.h" />
     <ClInclude Include="GestureRecognizer.h" />
-    <ClInclude Include="Hand.h" />
     <ClInclude Include="HandDetector.h" />
-    <ClInclude Include="Handedness.h" />
-    <ClInclude Include="HandLandmarks.h" />
     <ClInclude Include="ImageProcessor.h" />
-    <ClInclude Include="Landmark.h" />
-    <ClInclude Include="SpeechGenerator.h" />
+    <ClInclude Include="Processor.h" />
     <ClInclude Include="VideoProcessor.h" />
   </ItemGroup>
   <ItemGroup>

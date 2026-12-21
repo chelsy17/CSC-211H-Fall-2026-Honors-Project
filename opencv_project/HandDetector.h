@@ -1,33 +1,35 @@
 #pragma once
 
 #include <vector> // for std::vector 
-#include "Hand.h"
-#include "Detector.h"
 #include <opencv2/opencv.hpp>
 
-// Detetcts hands within webcam frames and extracts landmark information
+using namespace cv;
+// Detetcts hand contours and extracts geometric features using open cv
 
-class HandDetector : public Detector {
-public:
-	// Creates a new hand detector
-	HandDetector(); 
-
-	~HandDetector() override = default;
-
-	// Initialize hand tracking system
-	bool initialize();
-
-	// Determines whether a hand is present in current video frame
-	// and updates the current collection of detected hands.
-	bool detect(const cv::Mat& frame) override;
-	
-	// Returns all hands detected in the lastest frame
-	const std::vector<Hand>& getHands() const;
-
-	// Returns true if at least one hand was detected during the last update
-	bool hasHands() const;
+class HandDetector {
 
 private:
-	// Collection of hands detected in the more recently processed frame.
-	std::vector<Hand> detectedHands;
+
+	std::vector<std::vector<cv::Point>> contours;
+	// Store the convex hull points of the detected hand contour
+	std::vector<cv::Point> hull;
+	// Store indices of contour points thay belong to the hull
+	std::vector<int> hullIndices;
+	// Stores defect points that signal large gaps between fingers
+	std::vector<cv::Vec4i> defects;
+	int largestContourIndex;
+
+
+public:
+
+	// Detects whether a hand is present in the frame using the largest contour area
+	bool detectHand(const cv::Mat& image);
+
+	// Estimates the number of raised fingers using depth and angle filtering
+	int countFingers(const std::vector<cv::Point>& contour);
+
+	// Draw magenta contours, blue hulls, and green defect points
+	void drawHandFeatures(cv::Mat& image, const std::vector<cv::Point>& contour);
+
+	const std::vector<cv::Point>&getLargestContour() const;
 };

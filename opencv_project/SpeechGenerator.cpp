@@ -1,6 +1,27 @@
 #include "SpeechGenerator.h"
+//#include "VoiceKit.h"
+#include <fstream>
+#include <iostream>
 
+//VoiceKit vk;
 using namespace std;
+
+
+string SpeechGenerator::readGesture() {
+    // Opens the specified file
+    ifstream fin;
+    fin.open("Gestures.txt");
+    
+    if (!fin.is_open()) {
+        throw "Unable to open file";
+    }
+
+    // Read gesture from the file
+    string gesture;
+    getline(fin, gesture);
+
+
+}
 
 void SpeechGenerator::speakPhrase(const string& phrase) {
     // Input validation: verify that a phrase was provided before attempting speech output
@@ -8,8 +29,6 @@ void SpeechGenerator::speakPhrase(const string& phrase) {
         throw "No phrase provided";
     }
 
-    // Store the phrase that will eventually be converted to speech
-    message = phrase;
 }
 
 void SpeechGenerator::stopSpeech() {

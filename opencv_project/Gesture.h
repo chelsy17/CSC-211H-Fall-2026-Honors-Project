@@ -1,13 +1,24 @@
 #pragma once
+#include <string>
 
-enum class Gesture {
-    Unknown,
+// Stores information about a recognized hand gesture
+class Gesture {
 
-    OpenHand,
-    ClosedFist,
-    ThumbsUp,
+private:
 
-    A,
-    B,
-    C
+    std::string gestureName;
+    int fingerCount;
+
+public:
+
+    Gesture();
+
+    // Creates a gesture with a name and finger count
+    Gesture(std::string name, int fingers);
+
+    // Returns the gesture name
+    std::string getGestureName() const;
+
+    // Returns the finger count
+    int getFingerCount() const;
 };

@@ -1,25 +1,21 @@
 #pragma once
 
 #include <string>
-#include "Hand.h"
+#include <vector>
 #include "Gesture.h"
-#include <opencv2/opencv.hpp>
 
+// Stores pointers to Gesture objects
 class GestureRecognizer {
 private:
 
-    // Current recognized gesture
-    Gesture currentGesture;
+    // Aggregates Gesture objects 
+    std::vector<const Gesture*> gestures;
 
 public:
 
-    GestureRecognizer();
+    // Add an existing gesture to recognizer
+    void addGesture(const Gesture& gesture);
 
-    // Classifies the detected landmark pattern into a predefined ASL pattern
-    Gesture classifyGesture(const Hand& hand);
-
-    // Returns the currently recognized gesture name
-    std::string getGestureName() const;
-
-    Gesture getCurrentGesture() const;
+    // Returns the gesture and its corresponding finger count
+    std::string recognizeGesture(int fingerCount);
 };

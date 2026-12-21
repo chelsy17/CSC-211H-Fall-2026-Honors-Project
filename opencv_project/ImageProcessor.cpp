@@ -6,40 +6,67 @@ using namespace cv;
 using namespace std;
 
 Mat ImageProcessor::processFrame(const Mat& frame) {
+
 	// Verify that the frame received from VideoProcessor
-	// contains valid image data before processing
 	if (!validInput(frame)) {
-		throw "Invalid frame"; // Exception handling for invalid frame input
+
+		throw "Invalid frame"; 
 	}
 
-	// Apply Gaussian Blur to reduce image noise
-	Mat blurredFrame = blurImage(frame);
+	// Define a fixed region for hand detection
+	Rect roi(200, 100, 300, 300);
 
-	// Return final processed image to caller
-	return blurredFrame;
+	if (roi.x + roi.width > frame.cols ||
+		roi.y + roi.height > frame.rows) {
+		throw "ROI exceeds frame boundaries";
+	}
+
+	// Extract hand region
+	Mat handROI = frame(roi);
+
+	Mat grayFrame = convertToGray(handROI);
+	Mat blurredFrame = blurImage(grayFrame);
+	Mat maskedFrame = thresholdImage(blurredFrame);
+
+	// Close small gaps in the hand mask
+	Mat kernel = getStructuringElement(MORPH_ELLIPSE, Size(7, 7));
+
+	morphologyEx(maskedFrame, maskedFrame, MORPH_CLOSE, kernel);
+
+	// Return processed hand mask
+	return maskedFrame;
 }
 
 Mat ImageProcessor::blurImage(const Mat& frame) {
+
 	Mat frameBlur;
 
-	// Apply Gaussian Blur using a 3x3 kernel
-	// Smooths image and reduces noise while preserving overall object structure
-	GaussianBlur(frame, frameBlur, Size(3, 3), 3, 0);
+	GaussianBlur(frame, frameBlur, Size(5, 5), 0);
 
 	return frameBlur;
 }
 
-Mat ImageProcessor::drawText(const Mat& frame, const string& message) {
-	// Create a deep copy of the original frame and its image data
-	// so that text can be drawn w/out modifying the source image
-	Mat output = frame.clone();
+Mat ImageProcessor::convertToGray(const Mat& frame) {
 
-	putText(output, message, Point(20, 40), FONT_HERSHEY_SIMPLEX, 1, Scalar(255, 255, 255), 2);
+	Mat gray;
 
-	return output;
+	cvtColor(frame, gray, COLOR_BGR2GRAY);
+
+	return gray;
+}
+
+Mat ImageProcessor::thresholdImage(const cv::Mat& frame) {
+
+	Mat imgMask;
+
+	// Apply inverse binary threshold to separate hand from background
+	threshold(frame, imgMask, 150, 255, THRESH_BINARY_INV);
+
+	return imgMask;
 }
 
 bool ImageProcessor::validInput(const Mat& frame) {
+
 	bool validFrame = false;
 
 	// Detect truly empty Mat object

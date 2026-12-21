@@ -1,6 +1,5 @@
-OPEN_HAND=HELLO
-CLOSED_FIST=STOP
-THUMBS_UP=YES
-A=A
-B=B
-C=C
+1=Goodbye
+2=Please
+3=Help
+4=Thank you
+5=Hello

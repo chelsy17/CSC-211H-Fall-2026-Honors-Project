@@ -1,8 +1,11 @@
 #pragma once
+
+#include "Processor.h"
 #include <opencv2/opencv.hpp>
 
-// Manafaes webcam operations and video fram capture.
-class VideoProcessor {
+// Manages webcam operations and video fram capture.
+class VideoProcessor : public Processor {
+
 private:
 
 	// OpenCV object used to access the webcam
