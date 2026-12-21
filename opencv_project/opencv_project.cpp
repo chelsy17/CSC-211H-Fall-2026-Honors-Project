@@ -75,6 +75,23 @@ int main() {
 			recognizer.addGesture(gesture);
 		}
 
+		// Display instructions befor starting gesture recognition
+		Mat instructions = imread("instructions.png");
+
+		if (instructions.empty()) {
+
+			cerr << "Error: Could not load instructions.png" << endl;
+		}
+
+		else {
+
+			imshow("Gesture Recognition Instructions", instructions);
+
+			waitKey(0);
+
+			destroyWindow("Gesture Recognition Instructions");
+		}
+
 		camera.startCamera();
 
 		while (true) {
