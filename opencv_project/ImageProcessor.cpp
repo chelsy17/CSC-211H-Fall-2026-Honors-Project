@@ -28,7 +28,7 @@ Mat ImageProcessor::processFrame(const Mat& frame) {
 	Mat blurredFrame = blurImage(grayFrame);
 	Mat maskedFrame = thresholdImage(blurredFrame);
 
-	// Close small gaps in the hand mask
+	// Fills small gaps in the hand mask
 	Mat kernel = getStructuringElement(MORPH_ELLIPSE, Size(7, 7));
 
 	morphologyEx(maskedFrame, maskedFrame, MORPH_CLOSE, kernel);
@@ -60,7 +60,15 @@ Mat ImageProcessor::thresholdImage(const cv::Mat& frame) {
 	Mat imgMask;
 
 	// Apply inverse binary threshold to separate hand from background
-	threshold(frame, imgMask, 150, 255, THRESH_BINARY_INV);
+	threshold(frame, imgMask, 130, 255, THRESH_BINARY_INV);
+
+
+	// Remove small white noise from binary mask
+	Mat kernel = getStructuringElement(
+		MORPH_ELLIPSE, Size(5, 5)
+	);
+
+	morphologyEx(imgMask, imgMask, MORPH_OPEN, kernel);
 
 	return imgMask;
 }
